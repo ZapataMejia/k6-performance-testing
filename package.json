@@ -1,0 +1,27 @@
+{
+  "name": "k6-performance-testing",
+  "version": "1.0.0",
+  "description": "Professional k6 performance testing suite with smoke, load, stress, spike, and soak tests",
+  "scripts": {
+    "smoke": "k6 run scripts/smoke.js",
+    "load": "k6 run scripts/load.js",
+    "stress": "k6 run scripts/stress.js",
+    "spike": "k6 run scripts/spike.js",
+    "soak": "k6 run scripts/soak.js",
+    "crud": "k6 run scripts/api-crud.js",
+    "report": "k6 run --out json=results/output.json scripts/load.js",
+    "report:influxdb": "k6 run --out influxdb=http://localhost:8086/k6 scripts/load.js",
+    "docker:up": "docker-compose up -d influxdb grafana",
+    "docker:down": "docker-compose down",
+    "docker:run:smoke": "docker-compose run --rm k6 run /scripts/smoke.js",
+    "docker:run:load": "docker-compose run --rm k6 run /scripts/load.js"
+  },
+  "keywords": [
+    "k6",
+    "performance",
+    "load-testing",
+    "stress-testing",
+    "api-testing"
+  ],
+  "license": "MIT"
+}
